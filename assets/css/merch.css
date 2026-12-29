@@ -1,0 +1,134 @@
+/* =====================================================================
+   Hashtag Media — merch.css  (Brand Merchandise page only)
+   Loaded after ev-kit.css, which holds the shared look.
+   Without JS the hero shows the open box with the branded items fanned
+   out over it. With JS, merch.js starts from the sample and runs it on scroll.
+   ===================================================================== */
+
+/* ---------- the items + box (hero, quality check, let's talk) ---------- */
+.mc-svg{overflow:visible}
+.mc-o{stroke:var(--k-night);stroke-width:3;stroke-linejoin:round}
+.mc-o.c-cream{fill:var(--k-cream)}
+.mc-o.c-lime{fill:var(--k-lime)}
+.mc-o.c-pink{fill:var(--k-pink)}
+.mc-o.c-violet{fill:var(--k-violet)}
+.mc-o.c-sun{fill:var(--k-sun)}
+.mc-o.c-coral{fill:var(--k-coral)}
+.mc-o.c-night{fill:var(--k-night)}
+.mc-o.c-none{fill:none;stroke-width:5;stroke-linecap:round}
+.mc-l{fill:none;stroke:var(--k-night);stroke-width:2.5;stroke-linecap:round;opacity:.5}
+.mc-l.w{stroke:var(--k-cream);opacity:.6}
+.mc-logo .lg{stroke:var(--k-night);stroke-width:2.5}
+.mc-logo .lg.c-sun{fill:var(--k-sun)}
+.mc-logo .lg.c-violet{fill:var(--k-violet)}
+.mc-logo .lg.c-cream{fill:var(--k-cream)}
+.mc-logo .lg.c-lime{fill:var(--k-lime)}
+.mc-logo text{font-family:var(--disp);text-anchor:middle;fill:var(--k-night)}
+.mc-logo .c-violet + text{fill:var(--k-cream)}
+.mc-floor{fill:rgba(0,0,0,.35)}
+.mc-bx{fill:var(--k-violet);stroke:var(--k-night);stroke-width:3}
+.mc-bx.l{fill:#6b4ff5}
+.mc-in{fill:#2a2250;stroke:var(--k-night);stroke-width:3;stroke-linejoin:round}
+.mc-rb{fill:var(--k-lime);stroke:var(--k-night);stroke-width:2.5;stroke-linejoin:round}
+.mc-label rect{fill:var(--k-white);stroke:var(--k-night);stroke-width:2;transform:rotate(-4deg);transform-box:fill-box;transform-origin:50% 50%}
+.mc-label text{font:400 7px var(--disp);letter-spacing:.08em;text-anchor:middle;fill:var(--k-night)}
+.mc-label path{stroke:var(--k-night);stroke-width:1.6}
+html:not(.ek-js) .mc-label{display:none}
+.mc-tag rect{fill:var(--k-pink);stroke:var(--k-night);stroke-width:2}
+.mc-tag text{font:400 8.5px var(--disp);letter-spacing:.1em;text-anchor:middle;fill:var(--k-night)}
+.mc-ok rect{fill:rgba(212,243,107,.92);stroke:#3f7d1d;stroke-width:2.5;stroke-dasharray:1 0}
+.mc-ok text{font:400 13px var(--disp);letter-spacing:.1em;text-anchor:middle;fill:#2f6514}
+/* no JS: the lid sits open beside the box */
+html:not(.ek-js) .mc-lid{transform:translate(150px,82px) rotate(6deg);transform-origin:228px 220px}
+
+/* ---------- 01 · the quality-check table ---------- */
+.mc-qc{padding:16px 16px 12px;border:3px solid var(--k-night);border-radius:24px;background:var(--k-white);box-shadow:10px 10px 0 var(--k-violet)}
+.mc-qc-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 4px 14px}
+.mc-qc-hd b{font:400 clamp(1.2rem,1.7vw,1.5rem)/1 var(--disp);letter-spacing:.02em;text-transform:uppercase}
+.mc-qc-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.mc-qc-tile{position:relative;grid-column:span 2;display:flex;flex-direction:column;align-items:center;padding:12px 10px 14px;border:2px dashed rgba(23,18,43,.2);border-radius:16px;background:#f6f3fb;text-align:center;transition:background .35s,border-color .35s}
+.mc-qc-tile.t4{grid-column:2 / span 2}
+.mc-qc-tile svg{display:block;width:min(100%,104px);height:auto}
+.mc-qc-tile p{margin:8px 0 0;font:italic 400 clamp(1rem,1.25vw,1.15rem)/1.1 var(--serif);color:var(--k-night)}
+.mc-rej{position:absolute;left:50%;top:36%;padding:5px 10px;border:3px solid var(--k-red);border-radius:6px;background:rgba(255,255,255,.85);font:400 clamp(.95rem,1.3vw,1.15rem)/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--k-red);transform:translate(-50%,-50%) rotate(-14deg);transition:opacity .25s,transform .45s cubic-bezier(.2,.9,.3,1.5);pointer-events:none}
+.mc-qc-tile.on{border-color:rgba(224,81,58,.5);background:#fdf0ee}
+html.ek-js .mc-qc-tile:not(.on) .mc-rej{opacity:0;transform:translate(-50%,-50%) rotate(-30deg) scale(1.8)}
+/* what is wrong with each */
+.mc-bad.mc-mug .mc-logo{transform:translate(14px,-16px) rotate(24deg) scale(.6)}
+.mc-bad.mc-tee .mc-o.c-cream{fill:#c8e0ff}
+.mc-bad.mc-tee .mc-logo .lg{fill:#9fd2ff}
+.mc-bad.mc-note{filter:saturate(.5)}
+.mc-bad.mc-tote .mc-logo{opacity:.45}
+.mc-bad.mc-cap .mc-logo{opacity:.25}
+
+/* ---------- 02 · the order slip ---------- */
+.mc-svc-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start;gap:clamp(40px,6vw,90px);margin-top:clamp(44px,5vw,70px)}
+.mc-slip-wrap{position:sticky;top:clamp(16px,calc(50vh - 300px),120px);margin:0;padding:0 18px}
+.mc-printer{position:relative;z-index:1;display:block;height:34px;border:3px solid var(--k-night);border-radius:14px 14px 8px 8px;background:var(--k-lilac);box-shadow:0 6px 0 var(--k-night)}
+.mc-printer i{position:absolute;left:14px;right:14px;bottom:7px;height:6px;border-radius:3px;background:var(--k-night)}
+.mc-slip{position:relative;margin:-6px 14px 0;padding:24px 22px 20px;background:var(--k-white);color:var(--k-night);box-shadow:8px 8px 0 rgba(0,0,0,.35)}
+.mc-slip::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px;background:radial-gradient(circle at 9px 0,var(--k-white) 8.5px,transparent 9px) 0 0/18px 9px repeat-x}
+.mc-slip-hd{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 14px;padding-bottom:14px;border-bottom:2px dashed rgba(23,18,43,.25);text-align:center}
+.mc-slip-hd b{font:400 1.5rem/1 var(--disp);letter-spacing:.04em;text-transform:uppercase}
+.mc-slip-hd span{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--k-mut)}
+.mc-slip ol{margin:0;padding:0;list-style:none}
+.mc-slip li{display:grid;grid-template-columns:28px minmax(0,1fr) 22px;align-items:center;gap:6px;max-height:64px;padding:7px 0;border-bottom:1px dotted rgba(23,18,43,.2);font:500 13.5px/1.25 var(--mono);overflow:hidden;transition:opacity .3s .1s,max-height .35s,padding .35s}
+.mc-slip li .n{color:var(--k-mut)}
+.mc-slip li .ck{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--k-lime);border:1.5px solid var(--k-night)}
+.mc-slip li .ck .ic{width:11px;height:11px;stroke-width:3.5}
+html.ek-js .mc-slip li:not(.on){max-height:0;padding-block:0;border-bottom-width:0;opacity:0;transition:opacity .15s,max-height .3s,padding .3s}
+.mc-slip li.now{background:linear-gradient(90deg,rgba(212,243,107,.45),transparent)}
+.mc-slip-ft{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:14px 0 0;padding-top:12px;border-top:2px dashed rgba(23,18,43,.25)}
+.mc-slip-ft b{font:400 1.25rem/1 var(--disp);text-transform:uppercase}
+.mc-slip-ft span{font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--k-mut)}
+.mc-slip-bar{display:block;height:34px;margin:16px 6px 0;background:repeating-linear-gradient(90deg,var(--k-night) 0 2px,transparent 2px 4px,var(--k-night) 4px 7px,transparent 7px 9px,var(--k-night) 9px 10px,transparent 10px 13px)}
+.mc-slip-ty{margin:10px 0 4px;font:italic 400 1.5rem/1 var(--serif);text-align:center;color:var(--k-violet)}
+.mc-list{margin:0;padding:0;list-style:none}
+.mc-card{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:clamp(20px,3.2vh,30px) 0;border-top:1px solid var(--k-lined);transition:opacity .35s}
+.mc-card:last-child{border-bottom:1px solid var(--k-lined)}
+.mc-card > .ic{display:grid;place-items:center;width:56px;height:56px;border:2px solid rgba(244,239,230,.2);border-radius:16px;color:var(--k-lime);transition:background .3s,color .3s,border-color .3s,transform .3s}
+.mc-card > .ic .ic{width:24px;height:24px}
+.mc-card .no{font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--k-mutd)}
+.mc-card h3{margin:6px 0 0;font:400 clamp(1.5rem,2vw,1.85rem)/1 var(--disp);letter-spacing:.01em;text-transform:uppercase;color:var(--k-cream)}
+.mc-card p{margin:8px 0 0;font:400 16px/1.55 var(--head);color:#d6d0ea}
+@media (min-width:1000px){
+  html.ek-js .mc-card:not(.on){opacity:.4}
+  .mc-card.on > .ic{background:var(--k-lime);border-color:var(--k-lime);color:var(--k-night);transform:rotate(-6deg)}
+}
+
+/* ---------- 03 · approved stamps ---------- */
+.mc-stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,30px);margin:clamp(54px,6vw,84px) 0 0;padding:0;list-style:none}
+.mc-st{--c:var(--k-lime);display:flex;flex-direction:column;align-items:center;padding:26px 20px 26px;border:2px solid var(--k-night);border-radius:22px;background:var(--k-white);box-shadow:7px 7px 0 var(--k-night);text-align:center}
+.mc-st.c-pink{--c:var(--k-pink)}
+.mc-st.c-sun{--c:var(--k-sun)}
+.mc-st.c-lilac{--c:var(--k-lilac)}
+.mc-seal{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:136px;height:136px;border:4px solid var(--k-night);border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 6px var(--c),inset 0 0 0 8px var(--k-night);transform:rotate(-12deg)}
+.mc-seal i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--k-night);color:var(--c)}
+.mc-seal i .ic{width:20px;height:20px;stroke-width:3.5}
+.mc-seal b{font:400 1.35rem/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--k-night)}
+.mc-seal small{font:600 8.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--k-night);opacity:.7}
+.mc-st p{margin:22px 0 0;font:italic 400 clamp(1.35rem,1.8vw,1.6rem)/1.15 var(--serif);color:var(--k-night)}
+html.ek-js .mc-st:not(.in) .mc-seal{opacity:0;transform:rotate(-40deg) scale(1.9)}
+.mc-st.in .mc-seal{transition:opacity .2s,transform .5s cubic-bezier(.2,.9,.3,1.4)}
+
+/* ---------- let's talk: the box with a bouncing lid ---------- */
+.mc-cta-lid{animation:mcLid 1.4s cubic-bezier(.3,.6,.4,1) infinite}
+@keyframes mcLid{0%,55%,100%{transform:translateY(0)}70%{transform:translateY(-22px) rotate(-4deg)}85%{transform:translateY(0)}}
+.ek-cta-art .mc-cta-lid{transform-box:fill-box;transform-origin:50% 100%}
+
+/* ---------- responsive ---------- */
+@media (max-width:1199px){
+  .mc-stamps{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+}
+@media (max-width:999px){
+  .mc-svc-grid{grid-template-columns:1fr}
+  .mc-slip-wrap{position:relative;top:auto;width:100%;max-width:420px;margin:0 auto}
+  .mc-qc{max-width:560px}
+}
+@media (max-width:560px){
+  .mc-stamps{grid-template-columns:minmax(0,1fr);max-width:380px;margin-inline:auto}
+  .mc-qc-grid{gap:8px}
+  .mc-qc-tile{padding:10px 6px 12px}
+  .mc-qc-tile p{font-size:.92rem}
+  .mc-rej{padding:4px 7px;font-size:.85rem}
+}

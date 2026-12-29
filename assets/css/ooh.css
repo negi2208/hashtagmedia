@@ -1,0 +1,154 @@
+/* =====================================================================
+   Hashtag Media — ooh.css  (OOH Advertising page only)
+   Loaded after ev-kit.css, which holds the shared look.
+   Without JS the hero shows the finished, lit hoarding. With JS,
+   html.ek-js starts it as an empty site and ooh.js runs it on scroll.
+   ===================================================================== */
+
+/* ---------- hero: the hoarding ---------- */
+.ooh-svg{overflow:hidden!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ooh-frame{fill:#2a2250;stroke:var(--k-night);stroke-width:3}
+.ooh-blank rect{fill:#3b3260}
+.ooh-blank .gr{fill:none;stroke:rgba(244,239,230,.07);stroke-width:1.5}
+.ooh-blank .sm{font:500 11px var(--mono);letter-spacing:.16em;fill:var(--k-mutd)}
+.ooh-chk circle{fill:none;stroke:var(--k-lime);stroke-width:2.5}
+.ooh-chk path{fill:none;stroke:var(--k-lime);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ooh-chk text{font:400 24px var(--disp);letter-spacing:.06em;fill:var(--k-cream)}
+.ooh-art .seam{fill:none;stroke:rgba(23,18,43,.28);stroke-width:1.5}
+.ooh-rolls{display:none}
+html.ek-js .ooh-rolls{display:inline}
+.ooh-roll{fill:#f4efe6;stroke:var(--k-night);stroke-width:2.5;opacity:0}
+.ooh-legs rect{fill:#3a3160;stroke:var(--k-night);stroke-width:2.5}
+.ooh-legs path{fill:none;stroke:#5b5190;stroke-width:2}
+.ooh-walk{fill:#4a4180;stroke:var(--k-night);stroke-width:2.5}
+.ooh-lamps .arm{stroke:#5b5190;stroke-width:4;stroke-linecap:round}
+.ooh-lamps .hd{fill:#3a3160;stroke:var(--k-night);stroke-width:2.5}
+.ooh-lamps .bulb{fill:#fff2b8;transition:fill .4s}
+.ooh-beams{mix-blend-mode:screen;transition:opacity .6s}
+.ooh-glow{transition:opacity .8s}
+html.ek-js .ek-scene:not(.is-lit) .ooh-beams,html.ek-js .ek-scene:not(.is-lit) .ooh-glow{opacity:0}
+html.ek-js .ek-scene:not(.is-lit) .ooh-lamps .bulb{fill:#5b5190}
+.ooh-pin{display:none}
+html.ek-js .ooh-pin{display:inline}
+.ooh-pin .ring{fill:none;stroke:var(--k-pink);stroke-width:2;transform-box:fill-box;transform-origin:50% 50%;animation:ekPing 1.6s ease-out infinite}
+.ooh-pin .pn{fill:var(--k-pink);stroke:var(--k-night);stroke-width:2.5}
+.ooh-pin text{font:400 18px var(--disp);text-anchor:middle;fill:var(--k-night)}
+/* traffic */
+.ooh-car .bd{stroke:var(--k-night);stroke-width:2.5;stroke-linejoin:round}
+.ooh-car.c1 .bd{fill:var(--k-pink)}
+.ooh-car.c2 .bd{fill:var(--k-sun)}
+.ooh-car .gl{fill:var(--k-lilac);stroke:var(--k-night);stroke-width:2}
+.ooh-car .hl{fill:#fff2b8;stroke:var(--k-night);stroke-width:1.5}
+.ooh-car .beam{fill:#fff2b8;opacity:.22}
+.ooh-wh circle{fill:var(--k-night)}
+.ooh-wh .hub{fill:var(--k-cream)}
+.ooh-wh path{stroke:var(--k-cream);stroke-width:1.5}
+html.ek-js .ek-scene:not(.is-lit) .ooh-car .beam{opacity:0}
+/* the photo proof */
+.ooh-proof{position:absolute;right:0;top:-10%;z-index:2;width:clamp(128px,26%,170px);padding:8px 8px 10px;border:2px solid var(--k-night);border-radius:6px;background:var(--k-white);box-shadow:5px 5px 0 var(--k-violet);color:var(--k-night);transform:rotate(4deg)}
+.ooh-proof .ph{position:relative;display:block;aspect-ratio:200/140;margin-bottom:7px;border-radius:2px;background:#2a2250;color:var(--k-lime);overflow:hidden}
+.ooh-proof svg{display:block;width:100%;height:100%}
+.ooh-proof .ph i{position:absolute;left:6px;top:6px;padding:3px 6px;border-radius:999px;background:var(--k-green);font:600 8.5px/1 var(--mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.ooh-proof b{display:block;font:400 14px/1.1 var(--disp);letter-spacing:.02em;text-transform:uppercase}
+.ooh-proof small{display:block;margin-top:3px;font:500 9px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--k-mut)}
+/* the mini billboard (proof + polaroids) */
+.ekp .mb-g{fill:#3a3160}
+.ekp .mb-lg{fill:#5b5190}
+.ekp .mb-fr{fill:#17122b}
+.ooh-proof .t,.ooh-pola .t{font:400 19px var(--disp);fill:#17122b}
+.ooh-proof .h,.ooh-pola .h{font:400 19px var(--disp);text-anchor:middle;fill:#f4efe6}
+
+/* ---------- 01 · the sad billboard ---------- */
+.ooh-sad-bb{position:relative;padding:26px 0 0}
+.ooh-sad-board{position:relative;z-index:1;aspect-ratio:16/9;padding:6%;border:3px solid var(--k-night);border-radius:12px;background:#d9d4e4;box-shadow:10px 10px 0 var(--k-night);color:#7a748e;overflow:hidden}
+.ooh-sad-board::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 24.6%,rgba(23,18,43,.12) 24.6% 25%)}
+.ooh-sad-board .lg{display:inline-block;margin-bottom:6px;padding:3px 7px;border:1.5px solid currentColor;border-radius:4px;font:600 9px/1 var(--mono);letter-spacing:.1em}
+.ooh-sad-board p{margin:0;max-width:72%;font:500 clamp(9px,1vw,11px)/1.35 var(--head)}
+.ooh-sad-board .ph{position:absolute;left:6%;right:6%;bottom:7%;font:500 clamp(7px,.75vw,8.5px)/1.3 var(--head)}
+.ooh-sad-legs{display:block;height:54px;margin:0 22%;background:linear-gradient(90deg,var(--k-night) 0 14px,transparent 14px calc(100% - 14px),var(--k-night) calc(100% - 14px))}
+.ooh-note{position:absolute;z-index:2;display:flex;flex-direction:column;gap:6px;width:clamp(120px,30%,160px);padding:12px 12px 14px;border:2px solid var(--k-night);border-radius:4px;box-shadow:4px 4px 0 rgba(23,18,43,.85);font:italic 400 clamp(1.05rem,1.4vw,1.25rem)/1.1 var(--serif);color:var(--k-night);transition:opacity .3s,transform .5s cubic-bezier(.2,.9,.3,1.4)}
+.ooh-note b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--k-night);font:400 12px/1 var(--disp);font-style:normal;color:var(--k-cream)}
+.ooh-note.c-sun{background:var(--k-sun)}
+.ooh-note.c-pink{background:var(--k-pink)}
+.ooh-note.c-lime{background:var(--k-lime)}
+.ooh-note.c-lilac{background:var(--k-lilac)}
+.ooh-note.c-coral{background:var(--k-coral)}
+.ooh-note.n1{left:-4%;top:6%;transform:rotate(-6deg)}
+.ooh-note.n2{right:-3%;top:0;transform:rotate(5deg)}
+.ooh-note.n3{left:32%;top:30%;transform:rotate(-2deg)}
+.ooh-note.n4{left:2%;top:58%;transform:rotate(4deg)}
+.ooh-note.n5{right:0;top:52%;transform:rotate(-5deg)}
+html.ek-js .ooh-note:not(.on){opacity:0;transform:scale(1.6) rotate(-14deg)}
+
+/* ---------- 02 · little billboards ---------- */
+.ooh-boards{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(34px,4vw,54px) clamp(18px,2.2vw,30px);margin:clamp(48px,5vw,72px) 0 0;padding:0;list-style:none}
+.ooh-bb{--c:var(--k-violet);--t:var(--k-night);position:relative;display:flex;flex-direction:column;flex:0 1 calc((100% - 3 * clamp(18px,2.2vw,30px)) / 4);min-width:220px}
+.ooh-bb.c-violet{--c:var(--k-violet);--t:var(--k-cream)}
+.ooh-bb.c-pink{--c:var(--k-pink)}
+.ooh-bb.c-lime{--c:var(--k-lime)}
+.ooh-bb.c-sun{--c:var(--k-sun)}
+.ooh-bb.c-coral{--c:var(--k-coral)}
+.ooh-bb.c-lilac{--c:var(--k-lilac)}
+.ooh-bb.c-cream{--c:var(--k-cream)}
+/* two lamps on top, with their light */
+.ooh-bb-top{position:relative;display:flex;justify-content:space-around;height:20px;padding:0 18%}
+.ooh-bb-top i{position:relative;width:26px;height:12px;margin-top:2px;border:2px solid var(--k-night);border-radius:5px;background:#3a3160}
+.ooh-bb-top i::before{content:"";position:absolute;left:50%;bottom:-12px;width:3px;height:10px;margin-left:-1.5px;background:#5b5190}
+.ooh-bb-top i::after{content:"";position:absolute;left:50%;top:9px;width:170px;height:150px;margin-left:-85px;background:linear-gradient(rgba(255,242,184,.32),transparent 80%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);opacity:0;transition:opacity .5s;pointer-events:none}
+.ooh-bb.in .ooh-bb-top i::after,.ooh-bb:hover .ooh-bb-top i::after{opacity:1}
+html:not(.ek-js) .ooh-bb-top i::after{opacity:1}
+.ooh-bb-board{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:150px;padding:16px 18px 18px;border:3px solid var(--k-night);border-radius:10px;background:var(--c);box-shadow:0 0 0 5px #2a2250;color:var(--t);transition:transform .35s}
+.ooh-bb:hover .ooh-bb-board{transform:translateY(-4px)}
+.ooh-bb-board .no{position:absolute;left:16px;top:14px;font:500 11px/1 var(--mono);letter-spacing:.14em;opacity:.75}
+.ooh-bb-board .bi{position:absolute;right:14px;top:12px;display:grid;place-items:center;width:34px;height:34px;border:2px solid var(--k-night);border-radius:50%;background:var(--k-white);color:var(--k-night)}
+.ooh-bb-board .bi .ic{width:17px;height:17px}
+.ooh-bb-board h3{margin:30px 0 0;font:400 clamp(1.45rem,1.9vw,1.75rem)/1 var(--disp);letter-spacing:.01em;text-transform:uppercase}
+.ooh-bb-legs{display:block;height:26px;margin:5px 24% 0;background:linear-gradient(90deg,#3a3160 0 10px,transparent 10px calc(100% - 10px),#3a3160 calc(100% - 10px))}
+.ooh-bb-txt{margin:14px 0 0;font:400 15.5px/1.55 var(--head);color:#d6d0ea}
+.ooh-bb-ft{margin:10px 0 0;padding-top:10px;border-top:1px dashed rgba(244,239,230,.18);font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--k-lime)}
+
+/* ---------- 03 · polaroids ---------- */
+.ooh-polas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,40px);margin:clamp(54px,6vw,84px) 0 0;padding:0;list-style:none}
+.ooh-pola{position:relative;padding:12px 12px 18px;border:2px solid var(--k-night);border-radius:6px;background:var(--k-white);box-shadow:8px 8px 0 var(--k-night);transform:rotate(var(--rot,0deg));transition:transform .4s cubic-bezier(.2,.9,.3,1.3)}
+.ooh-pola:hover{transform:rotate(0deg) translateY(-6px)}
+.ooh-pola .tape{position:absolute;left:50%;top:-14px;width:86px;height:26px;margin-left:-43px;background:rgba(212,243,107,.85);border:1.5px solid rgba(23,18,43,.25);transform:rotate(-3deg)}
+.ooh-pola:nth-child(even) .tape{background:rgba(255,140,207,.8);transform:rotate(4deg)}
+.ooh-pola .ph{position:relative;display:block;aspect-ratio:200/140;border-radius:3px;overflow:hidden}
+.ooh-pola .ph svg{display:block;width:100%;height:100%}
+.ooh-pola .ph.sky-day{background:linear-gradient(#8fb7ff,#cfe0ff)}
+.ooh-pola .ph.sky-dusk{background:linear-gradient(#5233ee,#ff8ccf)}
+.ooh-pola .ph.sky-night{background:linear-gradient(#17122b,#3b3260)}
+.ooh-pola .ph i{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:4px;padding:4px 8px 4px 5px;border-radius:999px;background:var(--k-green);font:600 9.5px/1 var(--mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.ooh-pola .ph i .ic{width:12px;height:12px;stroke-width:3}
+.ooh-pola .ph small{position:absolute;right:8px;bottom:6px;font:600 9px/1 var(--mono);letter-spacing:.08em;color:#ffd23f;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.ooh-pola p{min-height:3.4em;margin:16px 4px 0;font:italic 400 clamp(1.3rem,1.7vw,1.55rem)/1.15 var(--serif);color:var(--k-night)}
+.ooh-pola .no{display:block;margin:12px 4px 0;font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--k-mut)}
+
+/* ---------- let's talk: the billboard ---------- */
+.ooh-cta-bulbs circle{fill:var(--k-sun);stroke:var(--k-night);stroke-width:1.5;animation:ekBlink 1.2s steps(2,end) infinite}
+.ooh-cta-bulbs circle:nth-child(even){animation-delay:.6s}
+.ek-cta-art .t{font:400 30px var(--disp);fill:#17122b}
+.ek-cta-art .h{font:400 28px var(--disp);text-anchor:middle;fill:#f4efe6}
+
+/* ---------- responsive ---------- */
+@media (max-width:1199px){
+  .ooh-bb{flex-basis:calc((100% - 2 * clamp(18px,2.2vw,30px)) / 3)}
+  .ooh-polas{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}
+}
+@media (max-width:999px){
+  .ooh-sad{max-width:520px}
+}
+@media (max-width:767px){
+  .ooh-bb{flex-basis:calc((100% - clamp(18px,2.2vw,30px)) / 2);min-width:0}
+}
+@media (max-width:639px){
+  .ooh-proof{width:110px;padding:5px 5px 7px;box-shadow:3px 3px 0 var(--k-violet)}
+  .ooh-proof b{font-size:11px}
+  .ooh-proof small{font-size:7.5px}
+  .ooh-note{width:42%;padding:9px 9px 11px;font-size:1rem}
+  .ooh-note.n3{left:30%;top:34%}
+}
+@media (max-width:540px){
+  .ooh-bb{flex-basis:100%;max-width:360px}
+  .ooh-polas{grid-template-columns:minmax(0,1fr);max-width:340px;margin-inline:auto}
+}

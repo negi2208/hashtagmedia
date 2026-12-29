@@ -1,0 +1,63 @@
+/* =====================================================================
+   Hashtag Media — rope.css  (every page)
+   BACK TO TOP: our # girl pulls a rope over a pulley and the page rides
+   back up. Markup: includes/rope.php · Animation: assets/js/rope.js
+   ===================================================================== */
+.rope{position:fixed;right:12px;bottom:8px;z-index:95;width:100px;height:250px;padding:0;border:0;background:none;cursor:pointer;transform:translateY(125%);transition:transform .7s cubic-bezier(.3,1.35,.5,1);-webkit-tap-highlight-color:transparent}
+body:has(.wa-float) .rope{bottom:84px}
+.rope.is-in{transform:none}
+.rope:focus-visible{outline:2px solid #5233ee;outline-offset:4px;border-radius:14px}
+.rope svg{display:block;width:100%;height:100%;overflow:visible}
+.rope-say{position:absolute;right:80px;top:104px;padding:8px 12px;border:2px solid #17122b;border-radius:12px 12px 2px 12px;background:#f4efe6;color:#17122b;box-shadow:3px 3px 0 #17122b;font:650 13px/1 var(--head,'Geist',system-ui,sans-serif);white-space:nowrap;opacity:0;transform:translateY(6px) scale(.8);transform-origin:100% 100%;transition:opacity .25s,transform .3s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.rope:hover .rope-say,.rope:focus-visible .rope-say,.rope.is-pulling .rope-say{opacity:1;transform:none}
+.rp-shadow{fill:rgba(15,11,25,.2)}
+.rp-ink{fill:#211b36}
+.rp-mount{fill:#211b36;stroke:#f4efe6;stroke-width:1.4}
+.rp-fork{fill:none;stroke:#211b36;stroke-width:5;stroke-linecap:round}
+.rp-rope{fill:none;stroke:#c48a42;stroke-width:4.6;stroke-linecap:round}
+.rp-twist{fill:none;stroke:#f3c886;stroke-width:2;stroke-linecap:round;stroke-dasharray:2.5 4.5}
+.rp-wh{fill:#ddd8ef;stroke:#211b36;stroke-width:3}
+.rp-spoke{fill:none;stroke:#211b36;stroke-width:2;opacity:.45}
+.rp-wheel{transform-origin:60px 26px}
+.rp-bd{fill:#ff5fa8;stroke:#211b36;stroke-width:2.6}
+.rp-chev{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.rp-bob{animation:rpBob 2.6s ease-in-out infinite;transform-origin:46px 26px}
+@keyframes rpBob{50%{transform:rotate(-3deg)}}
+.rp-guy{transform-origin:94px 291px;animation:rpBreath 3.2s ease-in-out infinite}
+@keyframes rpBreath{50%{transform:scaleY(.985)}}
+.rp-body{transform-origin:94px 291px}
+.rp-jeans{fill:#1d8fd8;stroke:#211b36;stroke-width:1.8;stroke-linejoin:round}
+.rp-stitch{fill:none;stroke:#fff;stroke-width:1.2;stroke-dasharray:3 3.6;opacity:.85}
+.rp-hem{fill:none;stroke:#fff;stroke-width:1.4}
+.rp-shoe{fill:#ff9416;stroke:#211b36;stroke-width:1.8;stroke-linejoin:round}
+.rp-sole{fill:none;stroke:#3a1a12;stroke-width:3.4;stroke-linecap:round}
+.rp-lace{fill:none;stroke:#211b36;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.rp-ol,.rp-sl-o,.rp-sl-t,.rp-cuff-o,.rp-cuff-t{fill:none;stroke-linecap:round}
+.rp-ol{stroke:#211b36}
+.rp-sl-o{stroke:#ff9416}
+.rp-sl-t{stroke:#10b3ad}
+.rp-cuff-o{stroke:#e07800}
+.rp-cuff-t{stroke:#0b8f8a}
+.rp-hand{fill:#e98d5d;stroke:#211b36;stroke-width:1.6}
+.rp-tee{fill:#ffb0d9;stroke:#211b36;stroke-width:1.8;stroke-linejoin:round}
+.rp-grid{fill:none;stroke:#fff;stroke-width:.8;opacity:.75}
+.rp-hash{fill:none;stroke:#5233ee;stroke-width:2.6;stroke-linecap:round}
+.rp-jk-t{fill:#10b3ad;stroke:#211b36;stroke-width:1.8;stroke-linejoin:round}
+.rp-jk-o{fill:#ff9416;stroke:#211b36;stroke-width:1.8;stroke-linejoin:round}
+.rp-band{fill:#ff4d6d;stroke:#211b36;stroke-width:1.4;stroke-linejoin:round}
+.rp-neck{stroke:#d27447;stroke-width:6;stroke-linecap:round}
+.rp-afro{fill:#211b36}
+.rp-hair,.rp-fringe{fill:#3a1a12}
+.rp-skin{fill:#e98d5d;stroke:#211b36;stroke-width:1.8;stroke-linejoin:round}
+.rp-eye{fill:#fff;stroke:#211b36;stroke-width:1}
+.rp-brow{fill:none;stroke:#211b36;stroke-width:1.4;stroke-linecap:round}
+.rp-lip{fill:none;stroke:#9c3420;stroke-width:1.5;stroke-linecap:round}
+.rp-ring{fill:none;stroke:#ffd23f;stroke-width:1.2}
+@media (max-width:700px){
+  .rope{width:58px;height:145px;right:4px}
+  body:has(.wa-float) .rope{bottom:80px}
+  .rope-say{right:46px;top:58px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rp-guy,.rp-bob{animation:none}
+}

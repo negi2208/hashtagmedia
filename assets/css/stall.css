@@ -1,0 +1,189 @@
+/* =====================================================================
+   Hashtag Media — stall.css  (Exhibition Stall Design page only)
+   Loaded after ev-kit.css, which holds the shared look.
+   Without JS the hero shows the finished, lit stall. With JS,
+   html.ek-js starts with an empty space and stall.js builds it on scroll.
+   ===================================================================== */
+
+/* ---------- the stall drawing (hero, blueprint, compare) ---------- */
+.st-scene{aspect-ratio:600/440;width:min(100%,82vh)}
+.st-svg{overflow:visible}
+.ekp .st-svg polygon,.st-cmp polygon{stroke:var(--k-night);stroke-width:2.5;stroke-linejoin:round}
+.st-grid{fill:none;stroke:rgba(244,239,230,.07);stroke-width:1.2}
+.st-space{fill:rgba(255,140,207,.07);stroke:var(--k-pink)!important;stroke-width:2!important;stroke-dasharray:8 7}
+.st-wire polygon{fill:none!important;stroke:var(--k-lime)!important;stroke-width:1.6!important;stroke-dasharray:5 5}
+.m-pl.t{fill:#e6e1f0}.m-pl.f{fill:#b8b1cc}.m-pl.r{fill:#9a92b4}
+.m-wl.t{fill:#f4efe6}.m-wl.f{fill:#ece7fb}.m-wl.r{fill:#c9bcff}
+.m-fa.t{fill:#3a3160}.m-fa.f{fill:#17122b}.m-fa.r{fill:#2a2250}
+.m-ct.t{fill:#f4efe6}.m-ct.f{fill:#d4f36b}.m-ct.r{fill:#a9c24f}
+.m-cb.t{fill:#ffe680}.m-cb.f{fill:#ffd23f}.m-cb.r{fill:#e0b52a}
+.m-pop.t{fill:#ece7fb}.m-pop.f{fill:#ff8ccf}.m-pop.r{fill:#d96fb0}
+.g-v{fill:var(--k-violet)}
+.g-vd{fill:var(--k-violetd)}
+.g-pk{fill:var(--k-pink)}
+.g-p{fill:var(--k-pink)}
+.g-t1{font:400 46px var(--disp);fill:var(--k-cream)}
+.g-t2{font:italic 400 25px var(--serif);fill:var(--k-lime)}
+.g-t3{font:400 11px var(--disp);letter-spacing:.2em;text-anchor:middle;fill:var(--k-night)}
+.g-t4{font:400 15px var(--disp);letter-spacing:.08em;text-anchor:middle;fill:var(--k-cream)}
+.g-t5{font:400 30px var(--disp);fill:var(--k-night)}
+.g-t6{font:italic 400 26px var(--serif);fill:var(--k-violet)}
+.g-t7{font:400 40px var(--disp);text-anchor:middle;fill:var(--k-night)}
+.g-t8{font:400 46px var(--disp);text-anchor:middle;fill:var(--k-night)}
+.g-t8.d{fill:var(--k-violet)}
+.g-scr{fill:var(--k-night);transition:fill .5s}
+.g-play{fill:var(--k-cream)}
+.g-sh{fill:none;stroke:var(--k-night);stroke-width:4;stroke-linecap:round}
+.g-b1{fill:var(--k-sun);stroke:var(--k-night);stroke-width:2}
+.g-b2{fill:var(--k-lime);stroke:var(--k-night);stroke-width:2}
+.g-b3{fill:var(--k-cream);stroke:var(--k-night);stroke-width:2}
+.st-lights .arm{stroke:#5b5190;stroke-width:4;stroke-linecap:round}
+.st-lights .hd{fill:#3a3160;stroke:var(--k-night);stroke-width:2.5}
+.st-beams{mix-blend-mode:screen;transition:opacity .6s}
+.is-lit .g-scr{fill:var(--k-violetl)}
+html.ek-js .st-scene:not(.is-lit) .st-beams{opacity:0}
+.st-p .sh{fill:rgba(0,0,0,.28)}
+.st-p .bd{stroke:var(--k-night);stroke-width:2.5}
+.st-p .bd.c-pink{fill:var(--k-pink)}
+.st-p .bd.c-lime{fill:var(--k-lime)}
+.st-p .bd.c-sun{fill:var(--k-sun)}
+.st-p .hd{fill:#c98b62;stroke:var(--k-night);stroke-width:2}
+.is-lit .st-pw{animation:ekBob .5s ease-in-out infinite alternate}
+.st-p:nth-child(2) .st-pw{animation-delay:.25s}
+.st-tag rect{fill:var(--k-pink);stroke:var(--k-night);stroke-width:2.5}
+.st-tag text{font:400 13px var(--disp);letter-spacing:.1em;text-anchor:middle;fill:var(--k-night)}
+.st-wire{display:none}
+html.ek-js .st-scene .st-wire{display:inline}
+.st-pop{display:none}
+
+/* ---------- 01 · the hall plan ---------- */
+.st-plan{padding:16px 16px 12px;border:3px solid var(--k-night);border-radius:24px;background:var(--k-white);box-shadow:10px 10px 0 var(--k-violet)}
+.st-plan-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 4px 12px}
+.st-plan-hd b{font:400 clamp(1.2rem,1.7vw,1.5rem)/1 var(--disp);letter-spacing:.02em;text-transform:uppercase}
+.st-plan-map{position:relative}
+.st-plan svg{display:block;width:100%;height:auto;overflow:visible}
+.st-plan .hall{fill:#f6f3fb;stroke:var(--k-night);stroke-width:3}
+.st-plan .door{fill:var(--k-white)}
+.st-plan .lb{font:600 10px var(--mono);letter-spacing:.16em;text-anchor:middle;fill:var(--k-mut)}
+.st-plan .stl rect{fill:#e4e0ec;stroke:rgba(23,18,43,.3);stroke-width:2}
+.st-plan .stl .fa{fill:#cfc9dc;stroke:none}
+.st-plan .stl text{font:500 11px var(--mono);letter-spacing:.1em;text-anchor:middle;fill:var(--k-mut)}
+.st-plan .stl.me rect{fill:rgba(82,51,238,.08);stroke:var(--k-violet);stroke-width:2.5;stroke-dasharray:7 6}
+.st-plan .stl.me .fa{fill:transparent}
+.st-plan .stl.me text{font-weight:600;fill:var(--k-violet)}
+.st-plan .xtra{transition:opacity .4s}
+.st-plan .xtra rect{fill:var(--k-coral);stroke:var(--k-night);stroke-width:2}
+.st-plan .xtra.over{fill:rgba(224,81,58,.1);stroke:var(--k-red);stroke-width:3;stroke-dasharray:9 6}
+.st-plan .clock circle{fill:var(--k-sun);stroke:var(--k-night);stroke-width:3}
+.st-plan .clock path{fill:none;stroke:var(--k-night);stroke-width:3;stroke-linecap:round}
+html.ek-js .st-plan .xtra:not(.on){opacity:0}
+.st-pin{--tx:-14px;position:absolute;z-index:2;display:flex;align-items:center;gap:6px;transform:translate(var(--tx),-50%);transition:opacity .3s,transform .45s cubic-bezier(.2,.9,.3,1.5)}
+.st-pin.l{--tx:calc(-100% + 14px);flex-direction:row-reverse}
+.st-pin i{flex:none;display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--k-night);border-radius:50%;background:var(--k-coral);font:400 14px/1 var(--disp);font-style:normal;color:var(--k-night);box-shadow:2px 2px 0 var(--k-night)}
+.st-pin b{padding:7px 10px;border:2px solid var(--k-night);border-radius:10px;background:var(--k-white);box-shadow:3px 3px 0 var(--k-night);font:italic 400 clamp(1rem,1.3vw,1.15rem)/1.1 var(--serif);white-space:nowrap;color:var(--k-night)}
+html.ek-js .st-pin:not(.on){opacity:0;transform:translate(var(--tx),-30%) scale(.6)}
+/* only the newest pin keeps its label, the earlier ones stay as numbers */
+.st-pin b{transition:opacity .25s}
+.st-pin.on:has(~ .st-pin.on) b,html:not(.ek-js) .st-pin b{opacity:0;pointer-events:none}
+
+/* ---------- 02 · the blueprint ---------- */
+.st-svc-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start;gap:clamp(36px,5vw,72px);margin-top:clamp(44px,5vw,70px)}
+.st-bp{position:sticky;top:clamp(16px,calc(50vh - 280px),120px);margin:0;padding:14px;border:3px solid var(--k-night);border-radius:26px;background:linear-gradient(rgba(244,239,230,.08) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(244,239,230,.08) 1px,transparent 1px) 0 0/24px 24px,var(--k-violet);box-shadow:10px 10px 0 var(--k-pink)}
+.st-bp-hd{position:absolute;left:24px;top:20px;z-index:1;display:flex;align-items:center;gap:10px;margin:0;color:var(--k-cream)}
+.st-bp-hd b{font:400 15px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase}
+.st-bp-hd span{padding:5px 9px;border-radius:999px;background:rgba(244,239,230,.16);font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.st-bp svg{display:block;width:100%;height:auto;max-height:calc(100vh - 160px)}
+.st-bp polygon{fill:rgba(244,239,230,.05)!important;stroke:rgba(244,239,230,.85)!important;stroke-width:1.6!important}
+.st-bp .st-grid{stroke:rgba(244,239,230,.1)}
+.st-bp .st-space{fill:none;stroke:var(--k-lime)!important}
+.st-bp .st-beams,.st-bp .st-wire,.st-bp .st-ppl .sh{display:none}
+.st-bp .st-pop{display:inline}
+.st-bp .st-gfx rect,.st-bp .st-gfx path{fill:none;stroke:rgba(244,239,230,.6);stroke-width:1.5}
+.st-bp text{fill:rgba(244,239,230,.85)!important}
+.st-bp .st-p .bd,.st-bp .st-p .hd{fill:none;stroke:rgba(244,239,230,.8)}
+.st-bp .st-lights .hd{fill:none;stroke:rgba(244,239,230,.85)}
+.st-spot .ring{fill:none;stroke:var(--k-lime);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.st-spot .dot{fill:var(--k-night);stroke:var(--k-lime);stroke-width:2.5;transition:fill .3s}
+.st-spot text{font:400 16px var(--disp);text-anchor:middle;fill:var(--k-lime)!important;transition:fill .3s}
+.st-spot.on .dot{fill:var(--k-lime)}
+.st-spot.on text{fill:var(--k-night)!important}
+.st-spot.on .ring{opacity:1;animation:ekPing 1.6s ease-out infinite}
+html:not(.ek-js) .st-spot .dot{fill:var(--k-lime)}
+html:not(.ek-js) .st-spot text{fill:var(--k-night)!important}
+.st-list{margin:0;padding:0;list-style:none}
+.st-item{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;padding:clamp(22px,3.6vh,34px) 0;border-top:1px solid var(--k-lined);transition:opacity .35s}
+.st-item:last-child{border-bottom:1px solid var(--k-lined)}
+.st-item .no{font:500 12px/1.9 var(--mono);letter-spacing:.14em;color:var(--k-lime)}
+.st-item h3{display:flex;align-items:center;gap:10px;margin:0;font:400 clamp(1.5rem,2vw,1.85rem)/1 var(--disp);letter-spacing:.01em;text-transform:uppercase;color:var(--k-cream)}
+.st-item h3 .ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border:2px solid rgba(244,239,230,.2);border-radius:50%;color:var(--k-lime);transition:background .3s,color .3s,border-color .3s}
+.st-item p{margin:10px 0 0;font:400 16px/1.55 var(--head);color:#d6d0ea}
+@media (min-width:1000px){
+  html.ek-js .st-item:not(.on){opacity:.4}
+  .st-item.on h3 .ic{background:var(--k-lime);border-color:var(--k-lime);color:var(--k-night)}
+}
+
+/* ---------- 03 · compare ---------- */
+.st-why-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center;gap:clamp(30px,4vw,64px);margin-top:clamp(48px,5vw,72px)}
+.st-cmp{position:relative;margin:0}
+.st-cmp-real,.st-cmp-plan{border:3px solid var(--k-night);border-radius:24px;overflow:hidden}
+.st-cmp-real{position:relative;background:radial-gradient(ellipse at 50% 40%,#3b3260,#17122b 70%);box-shadow:10px 10px 0 var(--k-night)}
+.st-cmp-plan{position:absolute;inset:0 0 auto;aspect-ratio:auto;height:calc(100% - 2.6em);background:linear-gradient(rgba(244,239,230,.08) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(244,239,230,.08) 1px,transparent 1px) 0 0/24px 24px,var(--k-violet);clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+.st-cmp-real svg,.st-cmp-plan svg{display:block;width:100%;height:auto}
+.st-cmp-plan polygon{fill:rgba(244,239,230,.05)!important;stroke:rgba(244,239,230,.85)!important;stroke-width:1.6!important}
+.st-cmp-plan .st-gfx rect,.st-cmp-plan .st-gfx path{fill:none;stroke:rgba(244,239,230,.6);stroke-width:1.5}
+.st-cmp-plan text{fill:rgba(244,239,230,.85)!important}
+.st-cmp-plan .st-beams,.st-cmp-plan .st-wire,.st-cmp .st-ppl .sh{display:none}
+.st-cmp-plan .st-p .bd,.st-cmp-plan .st-p .hd,.st-cmp-plan .st-lights .hd{fill:none;stroke:rgba(244,239,230,.8)}
+.st-cmp-plan .st-space{fill:none;stroke:var(--k-lime)!important}
+.st-cmp .st-wire{display:none}
+.st-cmp-real .g-scr{fill:var(--k-violetl)}
+.st-cmp-line{position:absolute;top:0;bottom:2.6em;left:var(--at);z-index:2;width:3px;margin-left:-1.5px;background:var(--k-cream);pointer-events:none}
+.st-cmp-line i{position:absolute;left:50%;top:50%;display:flex;align-items:center;justify-content:center;gap:2px;width:46px;height:46px;margin:-23px 0 0 -23px;border:3px solid var(--k-night);border-radius:50%;background:var(--k-lime);color:var(--k-night);box-shadow:3px 3px 0 var(--k-night)}
+.st-cmp-line .ic{width:13px;height:13px;stroke-width:3}
+.st-cmp-lb{position:absolute;top:16px;z-index:2;padding:7px 12px;border:2px solid var(--k-night);border-radius:999px;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
+.st-cmp-lb.l{left:16px;background:var(--k-cream);color:var(--k-violet)}
+.st-cmp-lb.r{right:16px;background:var(--k-lime);color:var(--k-night)}
+.st-cmp-range{position:absolute;inset:0 0 2.6em;z-index:3;width:100%;height:calc(100% - 2.6em);margin:0;opacity:0;cursor:ew-resize}
+.st-cmp-range:focus-visible ~ .st-cmp-line i,.st-cmp:focus-within .st-cmp-line i{outline:3px solid var(--k-violet);outline-offset:3px}
+.st-cmp .ek-vis-foot{height:2.6em;margin:0;padding-top:14px}
+.st-why-list{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.st-why-list li{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;border:2px solid var(--k-night);border-radius:18px;background:var(--k-white);box-shadow:5px 5px 0 var(--k-night)}
+.st-why-list .ck{flex:none;display:grid;place-items:center;width:34px;height:34px;border:2px solid var(--k-night);border-radius:50%;background:var(--k-lime)}
+.st-why-list .ck .ic{width:17px;height:17px;stroke-width:3}
+.st-why-list p{margin:3px 0 0;font:italic 400 clamp(1.3rem,1.7vw,1.5rem)/1.15 var(--serif);color:var(--k-night)}
+
+/* ---------- let's talk: the spinning "#" block ---------- */
+.st-cube3d{position:relative;width:120px;height:150px;margin:0 auto;perspective:700px}
+.st-cube3d .cb{position:relative;width:120px;height:120px;transform-style:preserve-3d;animation:stSpin 9s linear infinite}
+.st-cube3d .cb span{position:absolute;inset:0;display:grid;place-items:center;border:3px solid var(--k-night);border-radius:10px;font:400 72px/1 var(--disp);color:var(--k-night);backface-visibility:hidden}
+.st-cube3d .fr{background:var(--k-lime);transform:translateZ(60px)}
+.st-cube3d .bk{background:var(--k-pink);transform:rotateY(180deg) translateZ(60px)}
+.st-cube3d .rt{background:var(--k-sun);transform:rotateY(90deg) translateZ(60px)}
+.st-cube3d .lf{background:var(--k-lilac);transform:rotateY(-90deg) translateZ(60px)}
+.st-cube3d .tp{background:var(--k-cream);transform:rotateX(90deg) translateZ(60px)}
+.st-cube3d .bt{background:var(--k-violet);transform:rotateX(-90deg) translateZ(60px)}
+.st-cube3d-sh{position:absolute;left:10%;right:10%;bottom:0;height:14px;border-radius:50%;background:rgba(0,0,0,.4);filter:blur(6px)}
+@keyframes stSpin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1199px){
+  .st-why-grid{grid-template-columns:1fr}
+  .st-why-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:999px){
+  .st-svc-grid{grid-template-columns:1fr}
+  .st-bp{position:relative;top:auto;max-width:620px;margin:0 auto}
+  .st-plan{max-width:560px}
+}
+@media (max-width:639px){
+  .st-pin b{padding:5px 7px;font-size:.88rem}
+  .st-pin{--tx:-11px}
+  .st-pin.l{--tx:calc(-100% + 11px)}
+  .st-pin i{width:22px;height:22px;font-size:12px}
+  .st-bp{padding:8px;border-radius:20px}
+  .st-bp-hd{left:14px;top:12px}
+  .st-why-list{grid-template-columns:1fr}
+  .st-cmp-lb{top:10px;padding:5px 8px;font-size:9.5px}
+  .st-cmp-lb.l{left:10px}
+  .st-cmp-lb.r{right:10px}
+}

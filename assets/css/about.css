@@ -1,0 +1,156 @@
+/* =====================================================================
+   Hashtag Media — about.css  (About page redesign, prefix au-)
+   Loaded after pages.css, which already holds the colours, fonts, hero
+   text, buttons, the statement text and the brands strip.
+   Animation: assets/js/about.js
+   ===================================================================== */
+
+/* ---------- 1 · hero: the # ---------- */
+.ip-about .au-hero{display:flex;flex-direction:column;justify-content:center;min-height:100vh;min-height:100svh;overflow:hidden}
+.au-hero > .container{position:relative;z-index:2;width:100%}
+.au-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(28px,5vw,80px)}
+.au-tag-wrap{position:relative;display:grid;place-items:center}
+.au-tag{position:relative;width:min(100%,480px,74vh);aspect-ratio:1;transform-origin:50% 50%;will-change:transform}
+.au-float{position:absolute;inset:0}
+.au-tag-in{position:absolute;inset:0;transform:skewX(-11deg)}
+.au-bar{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:20px;font:400 clamp(.9rem,1.7vw,1.4rem)/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;box-shadow:0 26px 60px -24px rgba(0,0,0,.6)}
+.au-bar span{display:block}
+.au-bar.v{top:0;bottom:0;width:21%}
+.au-bar.v span{writing-mode:vertical-rl;transform:rotate(180deg)}
+.au-bar.v1{left:20%;align-items:flex-end;padding-bottom:4%;background:var(--i-violet);color:var(--i-cream)}
+.au-bar.v2{right:20%;align-items:flex-start;padding-top:4%;background:var(--i-pink);color:var(--i-night)}
+.au-bar.h{left:0;right:0;height:21%}
+.au-bar.h1{top:20%;z-index:1;background:var(--i-lime);color:var(--i-night)}
+.au-bar.h2{bottom:20%;z-index:1;background:var(--i-sun);color:var(--i-night)}
+.au-core{position:absolute;left:37.5%;top:37.5%;z-index:2;display:grid;place-items:center;width:25%;height:25%;border-radius:50%;background:var(--i-night);color:var(--i-cream);text-align:center;box-shadow:0 0 0 6px var(--i-night),0 0 0 8px rgba(244,239,230,.25)}
+.au-core-txt b{display:block;font:400 clamp(1.4rem,2.8vw,2.4rem)/1 var(--disp);letter-spacing:.02em}
+.au-core-txt small{display:block;margin-top:4px;font:500 clamp(8px,.8vw,10.5px)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--i-mutd)}
+/* with JS the hero sits on top of "Who we are"; about.js cuts a round window
+   out of the centre of the # and opens it until the hero is gone */
+html.au-zoom .ip-about .au-hero{z-index:3}
+.ip-about .au-hero.au-through{visibility:hidden}
+.au-hint{position:absolute;left:50%;bottom:clamp(14px,3vh,28px);z-index:3;display:none;align-items:center;gap:10px;margin:0;transform:translateX(-50%);font:500 11.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--i-mutd);white-space:nowrap}
+.au-hint span{position:relative;width:18px;height:28px;border:1.5px solid rgba(244,239,230,.45);border-radius:10px}
+.au-hint span::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:var(--i-lime);animation:auWheel 1.6s ease-in-out infinite}
+@keyframes auWheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
+html.au-zoom .au-hint{display:inline-flex}
+
+/* ---------- 2 · who we are ---------- */
+/* with JS this section is pulled up under the hero (about.js sets the margin),
+   so it is already there when the window in the # opens: no empty screen.
+   The cream strip above it fills the window until the section scrolls up. */
+html.au-zoom .au-who{z-index:1;padding-top:clamp(96px,15vh,150px)}
+html.au-zoom .au-who::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;height:100lvh;background:var(--i-paper);pointer-events:none}
+.au-who .ab-say{max-width:1120px}
+/* the two team names get a marker stroke once they light up */
+.au-say em{padding:0 .06em;background:linear-gradient(var(--hl),var(--hl)) 0 88%/0% 34% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .8s cubic-bezier(.22,1,.36,1)}
+.au-say em.dg{--hl:var(--i-lime)}
+.au-say em.ev{--hl:var(--i-pink)}
+.au-say em.lit,html:not(.ip-js) .au-say em{background-size:100% 34%}
+/* the four facts: colour cards, a little tilted, like stickers */
+.au-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,26px);margin:clamp(52px,6.5vw,90px) 0 0;padding:0;list-style:none}
+.au-fact{--c:var(--i-violet);--t:var(--i-night);position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(210px,17vw,250px);padding:clamp(20px,1.9vw,28px);border:2.5px solid var(--i-night);border-radius:26px;background:var(--c);color:var(--t);box-shadow:7px 7px 0 var(--i-night);rotate:var(--r,0deg);transition:rotate .45s cubic-bezier(.2,.9,.3,1.3),translate .45s cubic-bezier(.2,.9,.3,1.3),box-shadow .3s}
+.au-fact.c1{--c:var(--i-violet);--t:var(--i-cream);--r:-2deg}
+.au-fact.c2{--c:var(--i-sun);--r:1.5deg}
+.au-fact.c3{--c:var(--i-pink);--r:-1.5deg}
+.au-fact.c4{--c:var(--i-lime);--r:2deg}
+.au-fact:hover{rotate:0deg;translate:0 -6px;box-shadow:10px 12px 0 var(--i-night)}
+.au-fact-ic{position:absolute;top:clamp(16px,1.6vw,22px);right:clamp(16px,1.6vw,22px);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--i-night);color:var(--c)}
+.au-fact.c1 .au-fact-ic{background:var(--i-cream);color:var(--i-violet)}
+.au-fact-ic .ic{width:21px;height:21px}
+.au-fact b{display:block;font:400 clamp(3rem,5vw,5rem)/.9 var(--disp);letter-spacing:.005em;color:var(--t);white-space:nowrap}
+.au-fact b sup{font-size:.42em;vertical-align:1.05em;color:var(--i-violet)}
+.au-fact b.sm{font-size:clamp(2.3rem,3.5vw,3.4rem);line-height:.95}
+.au-fact-t{display:block;max-width:240px;margin-top:12px;font:500 14.5px/1.45 var(--head);color:var(--t);opacity:.86}
+
+/* ---------- 3 · two teams ---------- */
+.au-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,26px);align-items:stretch}
+.au-team{position:relative;border-radius:32px;background:var(--c);color:var(--t);overflow:hidden}
+.au-team.dg{--c:var(--i-violet);--t:var(--i-cream);--n:rgba(244,239,230,.62);--ln:rgba(244,239,230,.2);--hov:rgba(255,255,255,.1);--btn:var(--i-lime);--btnt:var(--i-night)}
+.au-team.ev{--c:var(--i-pink);--t:var(--i-night);--n:rgba(23,18,43,.55);--ln:rgba(23,18,43,.16);--hov:rgba(23,18,43,.07);--btn:var(--i-night);--btnt:var(--i-cream)}
+.au-team-in{display:flex;flex-direction:column;height:100%;padding:clamp(28px,3.6vw,48px)}
+.au-team-no{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--n)}
+.au-team h3{margin:16px 0 14px;font:400 clamp(2.6rem,4.8vw,4.6rem)/.9 var(--disp);letter-spacing:.005em;text-transform:uppercase;color:var(--t)}
+.au-team h3 span{display:block}
+.au-team p{max-width:460px;margin:0 0 28px;font:400 15.5px/1.65 var(--head);color:var(--t);opacity:.86}
+.au-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;margin:0 0 32px;padding:0;list-style:none;border-top:1px solid var(--ln)}
+.au-list li{border-bottom:1px solid var(--ln)}
+.au-list a{display:flex;align-items:center;gap:12px;height:100%;padding:12px 8px 12px 0;font:500 14.5px/1.3 var(--head);color:var(--t);transition:background .25s,padding .25s}
+.au-list a span{flex:none;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--n)}
+.au-list a .ic{flex:none;width:15px;height:15px;margin-left:auto;opacity:0;transform:translate(-4px,4px);transition:opacity .25s,transform .25s}
+.au-list a:hover{padding-left:8px;background:var(--hov)}
+.au-list a:hover .ic{opacity:1;transform:none}
+.au-team-link{display:inline-flex;align-items:center;gap:12px;margin-top:auto;font:600 15px/1 var(--head);color:var(--t)}
+.au-team-link span{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--btn);color:var(--btnt);transition:transform .3s cubic-bezier(.34,1.7,.5,1)}
+.au-team-link:hover span{transform:translateX(5px) rotate(-45deg)}
+
+/* ---------- 4 · how we work: cards that stack ---------- */
+.au-stack{position:relative}
+.au-mark{display:block;height:0}
+.au-card{--i:0;position:sticky;top:calc(var(--header-h,88px) + 14px + var(--i) * 18px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"no txt art";align-items:center;gap:clamp(20px,4vw,64px);height:clamp(250px,58vh,430px);margin-bottom:clamp(26px,6vh,56px);padding:clamp(24px,4vw,56px);border:1.5px solid var(--i-night);border-radius:32px;background:var(--c);color:var(--t);transform-origin:50% 0;transition:top .5s var(--ease,cubic-bezier(.22,1,.36,1))}
+html.ip-hdr-off .au-card{top:calc(18px + var(--i) * 18px)}
+.au-card:last-child{margin-bottom:0}
+.au-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--i-night);opacity:var(--au-dim,0);pointer-events:none}
+.au-card.c1{--c:var(--i-violet);--t:var(--i-cream)}
+.au-card.c2{--c:var(--i-pink);--t:var(--i-night)}
+.au-card.c3{--c:var(--i-lime);--t:var(--i-night)}
+.au-card-no{grid-area:no;font:400 min(15vw,30vh)/.8 var(--disp);color:transparent;-webkit-text-stroke:2px var(--t)}
+.au-card-txt{grid-area:txt}
+.au-card h3{margin:0 0 14px;font:400 clamp(2rem,4.2vw,3.8rem)/.92 var(--disp);letter-spacing:.005em;text-transform:uppercase;color:var(--t)}
+.au-card p{max-width:440px;margin:0;font:400 clamp(1rem,1.3vw,1.18rem)/1.6 var(--head);color:var(--t);opacity:.85}
+.au-card-art{--s:min(22vw,34vh);grid-area:art;display:grid;place-items:center;width:var(--s);aspect-ratio:1;border:1.5px solid var(--i-night);border-radius:50%;background:var(--i-white);font-size:calc(var(--s) / 11)}
+/* 01 a stopwatch */
+.au-watch{width:68%;height:auto;overflow:visible}
+.au-watch .face{fill:var(--i-white);stroke:var(--i-night);stroke-width:5}
+.au-watch .knob{fill:var(--i-night)}
+.au-watch .tk{stroke:var(--i-night);stroke-width:3;stroke-linecap:round}
+.au-watch .hand{stroke:var(--i-violet);stroke-width:5;stroke-linecap:round;transform-box:view-box;transform-origin:60px 66px;animation:auSpin 3.2s linear infinite}
+.au-watch .pin{fill:var(--i-violet)}
+@keyframes auSpin{to{transform:rotate(360deg)}}
+/* 02 the same three people */
+.au-people{position:relative;width:76%;height:52%}
+.au-people i{position:absolute;bottom:0;display:grid;place-items:end center;width:52%;aspect-ratio:1;border:2px solid var(--i-night);border-radius:50%;overflow:hidden;animation:auBob 2.6s ease-in-out infinite}
+.au-people i svg{display:block;width:78%}
+.au-people .p1{left:0;background:var(--i-lilac);animation-delay:-.4s}
+.au-people .p2{left:24%;bottom:14%;z-index:1;background:var(--i-sun)}
+.au-people .p3{right:0;background:var(--i-lime);animation-delay:-1.2s}
+@keyframes auBob{50%{transform:translateY(-8%)}}
+/* 03 a chat that answers */
+.au-chat{display:grid;gap:.7em;width:72%}
+.au-chat .b{display:inline-flex;align-items:center;gap:.4em;padding:.9em 1.15em;border:2px solid var(--i-night);border-radius:1.3em;font:600 1em/1 var(--head);white-space:nowrap}
+.au-chat .b1{justify-self:start;border-bottom-left-radius:.4em;background:var(--i-lilac)}
+.au-chat .b1 i{width:.6em;height:.6em;border-radius:50%;background:var(--i-night);animation:auDot 1.2s ease-in-out infinite}
+.au-chat .b1 i:nth-child(2){animation-delay:.15s}
+.au-chat .b1 i:nth-child(3){animation-delay:.3s}
+.au-chat .b2{justify-self:end;border-bottom-right-radius:.4em;background:var(--i-night);color:var(--i-cream)}
+.au-chat .b2 .ic{width:1.05em;height:1.05em;color:var(--i-lime)}
+@keyframes auDot{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-.35em);opacity:1}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1099px){
+  .au-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;max-width:720px}
+}
+@media (max-width:899px){
+  .au-hero-grid{grid-template-columns:minmax(0,1fr)}
+  .au-tag{width:min(76vw,400px,52vh)}
+  .au-teams{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:699px){
+  .au-card{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"no art" "txt txt";align-content:space-between;align-items:start;gap:16px;height:clamp(300px,60vh,440px)}
+  .au-card-no{font-size:min(30vw,18vh)}
+  .au-card-art{--s:clamp(86px,26vw,120px)}
+  .au-list{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:639px){
+  .au-facts{gap:18px 14px}
+  .au-fact{min-height:180px;padding:16px;border-radius:20px;box-shadow:5px 5px 0 var(--i-night)}
+  .au-fact-ic{top:14px;right:14px;width:36px;height:36px}
+  .au-fact-ic .ic{width:17px;height:17px}
+  .au-fact b{font-size:clamp(2.5rem,12vw,3.3rem)}
+  .au-fact b.sm{font-size:clamp(1.8rem,8.4vw,2.3rem);white-space:normal}
+  .au-fact-t{margin-top:10px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  .au-watch .hand,.au-people i,.au-chat .b1 i,.au-hint span::after{animation:none}
+  .au-fact,.au-say em{transition:none}
+}

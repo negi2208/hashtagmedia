@@ -1,0 +1,50 @@
+# Hashtag Media — Apache config (works in root or a sub-folder)
+Options -Indexes
+DirectoryIndex index.php
+ErrorDocument 404 /404.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Block direct access to private folders
+  RewriteRule ^(storage|includes)(/|$) - [F,L]
+
+  # SEO files
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+  RewriteRule ^robots\.txt$ robots.php [L]
+
+  # /services/seo-services  ->  service.php?slug=seo-services
+  RewriteRule ^services/([a-z0-9-]+)/?$ service.php?slug=$1 [L,QSA]
+
+  # /careers  ->  careers.php  (clean URLs)
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.php -f
+  RewriteRule ^([a-z0-9-]+)$ $1.php [L]
+
+  # Anything else that does not exist -> 404 page
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ 404.php [L]
+</IfModule>
+
+<FilesMatch "^(config\.php|.*\.sql|.*\.md|.*\.lock|.*\.sqlite)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType text/javascript .js .mjs
+</IfModule>
