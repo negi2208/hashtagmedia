@@ -332,12 +332,19 @@
       // phones/tablets: the cards sit close under the heading (a quarter of the spare room above them, the rest below)
       if (window.matchMedia('(max-width: 899px)').matches && hi > lo) {
         var spare = (H - bot) - top - (hi - lo);
-        if (spare > 40) wkWrap.style.bottom = (bot + Math.round(spare * .5)) + 'px';
+        if (spare > 30) wkWrap.style.bottom = (bot + Math.round(spare * .6)) + 'px';
       }
     };
     fitRing();
     var fitT;
     window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fitRing, 120); });
+    // measure again once GSAP has resized the pinned screen, so a resize can't leave the cards sized for the old height
+    ST.addEventListener('refresh', fitRing);
+    // and whenever the heading or the screen changes size (late fonts, phone toolbar, rotating the phone)
+    if (window.ResizeObserver && wkHead && wkPin) {
+      var fitRO = new ResizeObserver(function () { clearTimeout(fitT); fitT = setTimeout(fitRing, 80); });
+      fitRO.observe(wkHead); fitRO.observe(wkPin);
+    }
     window.addEventListener('load', fitRing);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitRing);
 

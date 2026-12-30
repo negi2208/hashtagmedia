@@ -36,6 +36,20 @@
             <span><b><?= e(config('rating')) ?></b> from <?= (int) config('reviews_count') ?> Google reviews</span>
           </a>
         <?php endif; ?>
+        <?php /* follow us on Instagram (link from config.php → social → instagram, else the agency profile) */
+        $hfIg = (config('social', [])['instagram'] ?? '') ?: 'https://www.instagram.com/hashtag_media_n_entertainment/';
+        $hfIgHandle = trim((string) parse_url($hfIg, PHP_URL_PATH), '/') ?: 'hashtag_media_n_entertainment'; ?>
+        <a class="hf-ig" href="<?= e($hfIg) ?>" target="_blank" rel="noopener">
+          <span class="hf-ig-top">
+            <span class="hf-ig-icon" aria-hidden="true"><?= icon('instagram') ?></span>
+            <span class="hf-ig-txt">
+              <b class="hf-ig-t">Be our <em>Insta fam</em></b>
+              <span class="hf-ig-h">@<?= e($hfIgHandle) ?></span>
+            </span>
+          </span>
+          <span class="hf-ig-p">Reels, behind-the-scenes and event-day moments, straight from our team.</span>
+          <span class="hf-ig-btn">Follow us on Instagram <?= icon('arrow-up-right', 'ic ic-xs') ?></span>
+        </a>
         <?php $soc = array_filter(config('social', []));
         if ($soc): ?>
           <div class="hf-social">
@@ -83,12 +97,23 @@
             <?php endif; ?>
           </ul>
         </div>
+        <?php /* small map of the office (the Contact page already has a big map, so it is left out there) */
+        $hfMapQ = (string) (config('map_query') ?: config('address'));
+        if ($hfMapQ && ($page['active'] ?? '') !== 'contact'): ?>
+          <div class="hf-map">
+            <div class="hf-map-frame">
+              <iframe title="Hashtag Media on Google Maps — Sector 16, Panchkula" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=<?= e(rawurlencode($hfMapQ)) ?>&amp;output=embed"></iframe>
+            </div>
+            <a class="hf-dir" href="https://www.google.com/maps/search/?api=1&amp;query=<?= e(rawurlencode($hfMapQ)) ?>" target="_blank" rel="noopener">Get directions <?= icon('arrow-up-right', 'ic ic-xs') ?></a>
+          </div>
+        <?php endif; ?>
       </div>
     </div>
 
     <!-- 3 · © + back to top -->
     <div class="hf-bottom">
-      <p>© <?= date('Y') ?> <?= e(config('legal_name')) ?>. All rights reserved.</p>
+      <p>© <?= max(2027, (int) date('Y')) ?> <?= e(config('legal_name')) ?>. All rights reserved.</p>
       
     </div>
   </div>
